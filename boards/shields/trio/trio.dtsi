@@ -1,0 +1,125 @@
+/*
+ * Zweck: Gemeinsame Hardwarebeschreibung für alle drei Teile.
+ * Wird von den drei .overlay-Dateien eingebunden.
+ *
+ * ZMK behandelt alle Teile wie EINE Tastatur mit 5 Zeilen und 19 Spalten:
+ *   Spalten  0-6  : links  (Peripheral 1)
+ *   Spalten  7-11 : Mitte  (Central)
+ *   Spalten 12-18 : rechts (Peripheral 2)
+ * Jedes Teil zählt elektrisch ab Spalte 0; die Verschiebung an die richtige
+ * Stelle macht "col-offset" in der jeweiligen .overlay-Datei.
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
+
+/ {
+    chosen {
+        /* aktives Layout (legt Transform und Scan-Treiber fest) */
+        zmk,physical-layout = &trio_layout;
+    };
+
+    /*
+     * Matrix-Transform: ordnet jeder Kreuzung (Zeile, Spalte) eine
+     * Tastenposition zu. Reihenfolge = Reihenfolge der Belegungen in
+     * config/trio.keymap. Unbelegte Kreuzungen fehlen.
+     */
+    default_transform: matrix_transform {
+        compatible = "zmk,matrix-transform";
+        rows = <5>;
+        columns = <19>;
+        map = <
+            RC(0,0) RC(0,1) RC(0,2) RC(0,3) RC(0,4) RC(0,5) RC(0,6) RC(0,8) RC(0,9) RC(0,10) RC(0,12) RC(0,13) RC(0,14) RC(0,15) RC(0,16) RC(0,17) RC(0,18)
+            RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5) RC(1,6) RC(1,8) RC(1,9) RC(1,10) RC(1,12) RC(1,13) RC(1,14) RC(1,15) RC(1,16) RC(1,17) RC(1,18)
+            RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5) RC(2,6) RC(2,7) RC(2,8) RC(2,9) RC(2,10) RC(2,11) RC(2,12) RC(2,13) RC(2,14) RC(2,15) RC(2,16) RC(2,17) RC(2,18)
+            RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(3,6) RC(3,12) RC(3,13) RC(3,14) RC(3,15) RC(3,16) RC(3,17) RC(3,18)
+            RC(4,5) RC(4,6) RC(4,12) RC(4,13)
+        >;
+    };
+
+    /*
+     * Physisches Layout: Größe und Lage jeder Taste (100 = eine Taste).
+     * ZMK Studio zeichnet damit die Tastatur. Reihenfolge wie im Transform.
+     * Bei Bedarf ans Gehäuse anpassen (z. B. breite Leertaste).
+     * Felder: Breite Höhe X Y Drehwinkel Dreh-X Dreh-Y
+     */
+    trio_layout: trio_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Trio";
+        transform = <&default_transform>;
+        kscan = <&kscan0>;
+        keys
+            = <&key_physical_attrs 100 100     0    0 0 0 0>
+            , <&key_physical_attrs 100 100   100    0 0 0 0>
+            , <&key_physical_attrs 100 100   200    0 0 0 0>
+            , <&key_physical_attrs 100 100   300    0 0 0 0>
+            , <&key_physical_attrs 100 100   400    0 0 0 0>
+            , <&key_physical_attrs 100 100   500    0 0 0 0>
+            , <&key_physical_attrs 100 100   600    0 0 0 0>
+            , <&key_physical_attrs 100 100   850    0 0 0 0>
+            , <&key_physical_attrs 100 100   950    0 0 0 0>
+            , <&key_physical_attrs 100 100  1050    0 0 0 0>
+            , <&key_physical_attrs 100 100  1300    0 0 0 0>
+            , <&key_physical_attrs 100 100  1400    0 0 0 0>
+            , <&key_physical_attrs 100 100  1500    0 0 0 0>
+            , <&key_physical_attrs 100 100  1600    0 0 0 0>
+            , <&key_physical_attrs 100 100  1700    0 0 0 0>
+            , <&key_physical_attrs 100 100  1800    0 0 0 0>
+            , <&key_physical_attrs 100 100  1900    0 0 0 0>
+            , <&key_physical_attrs 100 100     0  100 0 0 0>
+            , <&key_physical_attrs 100 100   100  100 0 0 0>
+            , <&key_physical_attrs 100 100   200  100 0 0 0>
+            , <&key_physical_attrs 100 100   300  100 0 0 0>
+            , <&key_physical_attrs 100 100   400  100 0 0 0>
+            , <&key_physical_attrs 100 100   500  100 0 0 0>
+            , <&key_physical_attrs 100 100   600  100 0 0 0>
+            , <&key_physical_attrs 100 100   850  100 0 0 0>
+            , <&key_physical_attrs 100 100   950  100 0 0 0>
+            , <&key_physical_attrs 100 100  1050  100 0 0 0>
+            , <&key_physical_attrs 100 100  1300  100 0 0 0>
+            , <&key_physical_attrs 100 100  1400  100 0 0 0>
+            , <&key_physical_attrs 100 100  1500  100 0 0 0>
+            , <&key_physical_attrs 100 100  1600  100 0 0 0>
+            , <&key_physical_attrs 100 100  1700  100 0 0 0>
+            , <&key_physical_attrs 100 100  1800  100 0 0 0>
+            , <&key_physical_attrs 100 100  1900  100 0 0 0>
+            , <&key_physical_attrs 100 100     0  200 0 0 0>
+            , <&key_physical_attrs 100 100   100  200 0 0 0>
+            , <&key_physical_attrs 100 100   200  200 0 0 0>
+            , <&key_physical_attrs 100 100   300  200 0 0 0>
+            , <&key_physical_attrs 100 100   400  200 0 0 0>
+            , <&key_physical_attrs 100 100   500  200 0 0 0>
+            , <&key_physical_attrs 100 100   600  200 0 0 0>
+            , <&key_physical_attrs 100 100   750  200 0 0 0>
+            , <&key_physical_attrs 100 100   850  200 0 0 0>
+            , <&key_physical_attrs 100 100   950  200 0 0 0>
+            , <&key_physical_attrs 100 100  1050  200 0 0 0>
+            , <&key_physical_attrs 100 100  1150  200 0 0 0>
+            , <&key_physical_attrs 100 100  1300  200 0 0 0>
+            , <&key_physical_attrs 100 100  1400  200 0 0 0>
+            , <&key_physical_attrs 100 100  1500  200 0 0 0>
+            , <&key_physical_attrs 100 100  1600  200 0 0 0>
+            , <&key_physical_attrs 100 100  1700  200 0 0 0>
+            , <&key_physical_attrs 100 100  1800  200 0 0 0>
+            , <&key_physical_attrs 100 100  1900  200 0 0 0>
+            , <&key_physical_attrs 100 100     0  300 0 0 0>
+            , <&key_physical_attrs 100 100   100  300 0 0 0>
+            , <&key_physical_attrs 100 100   200  300 0 0 0>
+            , <&key_physical_attrs 100 100   300  300 0 0 0>
+            , <&key_physical_attrs 100 100   400  300 0 0 0>
+            , <&key_physical_attrs 100 100   500  300 0 0 0>
+            , <&key_physical_attrs 100 100   600  300 0 0 0>
+            , <&key_physical_attrs 100 100  1300  300 0 0 0>
+            , <&key_physical_attrs 100 100  1400  300 0 0 0>
+            , <&key_physical_attrs 100 100  1500  300 0 0 0>
+            , <&key_physical_attrs 100 100  1600  300 0 0 0>
+            , <&key_physical_attrs 100 100  1700  300 0 0 0>
+            , <&key_physical_attrs 100 100  1800  300 0 0 0>
+            , <&key_physical_attrs 100 100  1900  300 0 0 0>
+            , <&key_physical_attrs 100 100   500  400 0 0 0>
+            , <&key_physical_attrs 100 100   600  400 0 0 0>
+            , <&key_physical_attrs 100 100  1300  400 0 0 0>
+            , <&key_physical_attrs 100 100  1400  400 0 0 0>
+            ;
+    };
+};

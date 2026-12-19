@@ -1,0 +1,11 @@
+# Zweck: Meldet die drei Shields beim Build-System an. Steht in build.yaml
+# z. B. "shield: trio_left", wird SHIELD_TRIO_LEFT aktiv.
+
+config SHIELD_TRIO_CENTRAL
+    def_bool $(shields_list_contains,trio_central)
+
+config SHIELD_TRIO_LEFT
+    def_bool $(shields_list_contains,trio_left)
+
+config SHIELD_TRIO_RIGHT
+    def_bool $(shields_list_contains,trio_right)

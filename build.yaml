@@ -1,0 +1,27 @@
+# Zweck: Liste aller Firmware-Varianten, die gebaut werden.
+#
+# board   : "nice_nano//zmk" ist der aktuelle Name (seit Zephyr 4.1) für den
+#           nice!nano v2 samt Clones. "nice_nano_v2" gibt es nicht mehr.
+# shield  : unsere Verdrahtung (boards/shields/trio)
+# snippet : studio-rpc-usb-uart schaltet die USB-Schnittstelle für ZMK Studio
+#           frei. Nur der Central braucht sie.
+# artifact-name : Dateiname der erzeugten .uf2
+---
+include:
+  - board: nice_nano//zmk
+    shield: trio_central
+    snippet: studio-rpc-usb-uart
+    artifact-name: trio_central
+
+  - board: nice_nano//zmk
+    shield: trio_left
+    artifact-name: trio_left
+
+  - board: nice_nano//zmk
+    shield: trio_right
+    artifact-name: trio_right
+
+  # Hilfsfirmware: löscht alle gespeicherten Einstellungen und Kopplungen
+  - board: nice_nano//zmk
+    shield: settings_reset
+    artifact-name: settings_reset

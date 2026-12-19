@@ -1,0 +1,15 @@
+# Zweck: "Paketliste" für das Build-Werkzeug west: woher der ZMK-Quellcode
+# kommt und in welcher Version. Fester Commit (ZMK main, Zephyr 4.1,
+# Dez. 2026), damit spätere ZMK-Änderungen den Build nicht brechen.
+# Zum Aktualisieren hier UND in .github/workflows/build.yml ändern.
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
+      import: app/west.yml
+  self:
+    path: config

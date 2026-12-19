@@ -1,0 +1,46 @@
+/*
+ * Zweck: Verdrahtung von Peripheral 1 (links).
+ * Matrix: 5 Zeilen x 7 Spalten.
+ *   Z1:  Esc    ^     1  2  3  4  5
+ *   Z2:  Shift  Tab   q  w  e  r  t
+ *   Z3:  Ctrl   <     a  s  d  f  g
+ *   Z4:  Alt    Win   y  x  c  v  b
+ *   Z5:  ----   ----  -- -- -- Backspace Space
+ *
+ * Diodenrichtung "col2row": Spalte -> Taster -> Diode (Anode -> Kathode) -> Zeile.
+ * Der Ring auf der Diode (Kathode) zeigt also zur Zeilenleitung.
+ *
+ * "&pro_micro N" ist die Arduino-Pro-Micro-Nummer D<N>. "Aufdruck" ist die
+ * Beschriftung auf den meisten nice!nano-Platinen (031 = P0.31).
+ */
+
+#include "trio.dtsi"
+
+/ {
+    kscan0: kscan_0 {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        /* Tastendruck darf den Controller aus dem Deep Sleep wecken */
+        wakeup-source;
+
+        /* Spalten: Ausgänge */
+        col-gpios
+            = <&pro_micro 21 GPIO_ACTIVE_HIGH> /* Spalte 1: D21, Aufdruck 031 */
+            , <&pro_micro 20 GPIO_ACTIVE_HIGH> /* Spalte 2: D20, Aufdruck 029 */
+            , <&pro_micro 19 GPIO_ACTIVE_HIGH> /* Spalte 3: D19, Aufdruck 002 */
+            , <&pro_micro 18 GPIO_ACTIVE_HIGH> /* Spalte 4: D18, Aufdruck 115 */
+            , <&pro_micro 15 GPIO_ACTIVE_HIGH> /* Spalte 5: D15, Aufdruck 113 */
+            , <&pro_micro 14 GPIO_ACTIVE_HIGH> /* Spalte 6: D14, Aufdruck 111 */
+            , <&pro_micro  9 GPIO_ACTIVE_HIGH> /* Spalte 7: D9, Aufdruck 106 */
+            ;
+
+        /* Zeilen: Eingänge mit Pull-down */
+        row-gpios
+            = <&pro_micro  4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Zeile 1: D4, Aufdruck 022 */
+            , <&pro_micro  5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Zeile 2: D5, Aufdruck 024 */
+            , <&pro_micro  6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Zeile 3: D6, Aufdruck 100 */
+            , <&pro_micro  7 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Zeile 4: D7, Aufdruck 011 */
+            , <&pro_micro  8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Zeile 5: D8, Aufdruck 104 */
+            ;
+    };
+};
